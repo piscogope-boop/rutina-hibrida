@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manual Híbrido V5</title>
+<meta name="description" content="Fuerza calisténica, tricking y artes marciales de contacto. Manual de entrenamiento con vídeo por ejercicio.">
+<meta name="theme-color" content="#0d0f13">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rutina">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0d0f13; --bg2:#141821; --bg3:#1b2029; --line:#252c38;
+  --tx:#e8ecf3; --tx2:#98a3b5; --tx3:#67728a;
+  --acc:#ff5a3c; --acc2:#ffb03a; --ok:#3ddc97; --blue:#4da3ff; --pur:#a78bfa;
+  --r:14px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--tx);
+  font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  padding-bottom:60px;overflow-x:hidden;
+}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+
+/* ---------- HERO ---------- */
+header.hero{
+  padding:44px 0 28px;
+  background:
+    radial-gradient(900px 320px at 12% -10%, rgba(255,90,60,.20), transparent 60%),
+    radial-gradient(700px 300px at 90% 0%, rgba(77,163,255,.14), transparent 60%);
+  border-bottom:1px solid var(--line);
+}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1{font-size:clamp(30px,8vw,46px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 12px;font-weight:800}
+h1 span{color:var(--acc)}
+.sub{color:var(--tx2);font-size:15px;max-width:62ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:12px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--tx2);background:var(--bg2)}
+
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(13,15,19,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navscroll{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;max-width:820px;margin:0 auto}
+.navscroll::-webkit-scrollbar{display:none}
+.navscroll a{
+  flex:0 0 auto;font-size:13px;font-weight:600;text-decoration:none;color:var(--tx2);
+  padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);white-space:nowrap
+}
+.navscroll a.hot{color:#0d0f13;background:var(--acc2);border-color:var(--acc2)}
+.navscroll a.alt{color:var(--acc);border-color:rgba(255,90,60,.4)}
+
+/* ---------- REGLAS ---------- */
+.rules{margin:26px 0 6px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.rules h2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);margin-bottom:14px}
+.rule{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.rule:first-of-type{border-top:0}
+.rule b{color:var(--tx)}
+.rnum{flex:0 0 26px;height:26px;border-radius:8px;background:var(--acc);color:#0d0f13;display:grid;place-items:center;font-size:13px;font-weight:800}
+.rule p{font-size:14px;color:var(--tx2)}
+
+/* ---------- DIA ---------- */
+.day{margin-top:44px;scroll-margin-top:64px}
+.dayhead{border-left:4px solid var(--acc);padding-left:14px;margin-bottom:6px}
+.dayhead .dn{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.dayhead .dt{font-size:13px;color:var(--tx2);margin-top:2px}
+.dayrest{background:linear-gradient(180deg,var(--bg2),transparent);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:14px;font-size:15px;color:var(--tx2)}
+.dayrest strong{color:var(--tx)}
+.dayrest ul{margin:10px 0 0 18px}
+.dayrest li{margin:5px 0}
+
+.block{margin-top:18px}
+.blockhead{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);font-weight:700;margin-bottom:4px}
+.blockhead::after{content:"";flex:1;height:1px;background:var(--line)}
+.blocknote{font-size:13px;color:var(--tx3);margin-bottom:14px;font-style:italic}
+
+/* ---------- EJERCICIO ---------- */
+.ex{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.ex-top{display:flex;gap:12px;align-items:flex-start}
+.ex-i{flex:0 0 30px;height:30px;border-radius:9px;background:var(--bg3);border:1px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:800;color:var(--tx2)}
+.ex-n{font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.ex-alias{font-size:13px;color:var(--tx3);font-weight:400;display:block;margin-top:2px}
+.proto{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.proto span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:7px;background:rgba(255,90,60,.12);color:var(--acc);border:1px solid rgba(255,90,60,.22)}
+.proto span.b{background:rgba(77,163,255,.12);color:var(--blue);border-color:rgba(77,163,255,.22)}
+
+.sec{margin-top:16px}
+.sec h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);margin-bottom:9px;font-weight:700}
+ol.steps{list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding-left:30px;margin-bottom:9px;font-size:15px;color:var(--tx)}
+ol.steps li::before{
+  content:counter(s);position:absolute;left:0;top:2px;width:21px;height:21px;border-radius:6px;
+  background:var(--bg3);border:1px solid var(--line);color:var(--acc2);
+  font-size:11px;font-weight:800;display:grid;place-items:center
+}
+ol.steps li b{color:var(--acc2);font-weight:700}
+
+.key,.why{border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px;line-height:1.55}
+.key{background:rgba(255,176,58,.09);border-left:3px solid var(--acc2);color:#f2dfc0}
+.why{background:rgba(61,220,151,.07);border-left:3px solid var(--ok);color:#c3e8d7}
+.key b,.why b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;opacity:.8}
+
+/* ---------- VIDEO ---------- */
+.vid{margin-top:16px;border-radius:11px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.vthumb{position:relative;width:100%;aspect-ratio:16/9;cursor:pointer;display:block;background:#000}
+.vthumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.68;transition:opacity .2s}
+.vthumb:hover img{opacity:.9}
+.vplay{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.6));
+}
+.vplay i{
+  width:58px;height:58px;border-radius:50%;background:var(--acc);display:grid;place-items:center;
+  box-shadow:0 6px 26px rgba(255,90,60,.5)
+}
+.vplay i::after{content:"";border-left:17px solid #0d0f13;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.vcap{position:absolute;left:0;right:0;bottom:0;padding:9px 12px;font-size:12px;color:#fff;background:linear-gradient(0deg,rgba(0,0,0,.88),transparent);font-weight:600}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.ytlink{
+  display:inline-block;margin-top:7px;font-size:12px;font-weight:600;text-decoration:none;
+  color:var(--tx3);border:1px solid var(--line);background:var(--bg3);
+  padding:5px 11px;border-radius:7px
+}
+.ytlink:hover{color:var(--acc);border-color:rgba(255,90,60,.4)}
+
+/* ---------- COMBOS ---------- */
+.arsenal{margin-top:56px;scroll-margin-top:64px}
+.disc{margin-top:34px;scroll-margin-top:64px}
+.dischead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px solid var(--line);margin-bottom:16px}
+.dischead h3{font-size:21px;font-weight:800;letter-spacing:-.01em}
+.dischead em{font-style:normal;font-size:13px;color:var(--tx3)}
+.combo{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.ctx{display:inline-block;font-size:10px;letter-spacing:.14em;font-weight:800;padding:3px 9px;border-radius:5px;background:var(--bg3);color:var(--tx2);border:1px solid var(--line);margin-bottom:9px}
+.combo h4.cn{font-size:18px;font-weight:700;line-height:1.3;margin-bottom:10px}
+.chain{
+  display:block;font-size:14px;font-weight:600;color:var(--acc2);background:rgba(255,176,58,.08);
+  border:1px dashed rgba(255,176,58,.3);border-radius:9px;padding:11px 13px;line-height:1.55
+}
+
+/* ---------- FOOT ---------- */
+footer{margin-top:56px;padding:26px 0 10px;border-top:1px solid var(--line);color:var(--tx3);font-size:13px}
+footer h4{color:var(--tx2);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+footer li{margin:6px 0 6px 18px}
+.up{position:fixed;right:14px;bottom:14px;z-index:60;width:46px;height:46px;border-radius:50%;background:var(--acc);color:#0d0f13;border:0;font-size:20px;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.5);cursor:pointer;display:none}
+.up.on{display:block}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Manual de entrenamiento híbrido · V5</div>
+  <h1>Fuerza, <span>Tricking</span><br>y Combate</h1>
+  <p class="sub">Calistenia pesada, acrobacias de tricking y artes de contacto (Boxeo · Muay Thai · Kali · Panantukan · Capoeira · BJJ) en un solo programa concurrente. Cada ejercicio lleva pasos concretos y un vídeo de referencia.</p>
+  <div class="hero-meta">
+    <span class="pill">6 días de entreno + 1 de descanso</span>
+    <span class="pill">Gimnasio doméstico</span>
+    <span class="pill">Entrenamiento en solitario</span>
+  </div>
+</div></header>
+
+<nav><div class="navscroll">
+  <a href="#reglas" class="alt">Reglas</a>
+  <a href="#lunes">Lun</a><a href="#martes">Mar</a><a href="#miercoles">Mié</a>
+  <a href="#jueves">Jue</a><a href="#viernes">Vie</a><a href="#sabado">Sáb</a><a href="#domingo">Dom</a>
+  <a href="#arsenal" class="hot">Arsenal de combos</a>
+</div></nav>
+
+<main class="wrap">
+
+<section class="rules" id="reglas">
+  <h2>Reglas críticas · no las rompas</h2>
+  <div class="rule"><div class="rnum">1</div><p><b>El tricking siempre primero.</b> Las acrobacias exigen respuesta neurológica instantánea. Ejecuta el Bloque 1 con el sistema nervioso fresco, nada más empezar la sesión. Si lo haces cansado, te caes.</p></div>
+  <div class="rule"><div class="rnum">2</div><p><b>4 horas mínimo entre bloques.</b> Deja pasar al menos 4 h de descanso real entre el Bloque 1 (acrobacias o combate) y el Bloque 2 (calistenia/pesas). Si los juntas, la vía cardiovascular inhibe la señal de fuerza (mTOR/AMPK) y pierdes las dos adaptaciones.</p></div>
+  <div class="rule"><div class="rnum">3</div><p><b>Simetría obligatoria en patadas.</b> Exactamente las mismas series por lado, aunque tu pierna «mala» sea un desastre. Descompensar el despegue es la vía rápida a una lesión de cadera y a un vicio postural permanente.</p></div>
+  <div class="rule"><div class="rnum">4</div><p><b>Cuello siempre con tempo lento.</b> 2 s subir, 3 s bajar, nunca al fallo, nunca explosivo. Empieza con 5 kg. Si notas mareo, hormigueo o pinchazo: paras ese día.</p></div>
+</section>
+
+<div id="semana"></div>
+
+<section class="arsenal" id="arsenal">
+  <div class="dayhead" style="border-color:var(--acc2)">
+    <div class="dn">Arsenal de combinaciones</div>
+    <div class="dt">Las secuencias completas desglosadas paso a paso. Úsalas dentro de las rondas de saco y sombra de Martes y Sábado.</div>
+  </div>
+  <div id="combos"></div>
+</section>
+
+<footer>
+  <h4>Fuentes del programa</h4>
+  <ul>
+    <li><b>Jujimufu — 5 Training Plans for Tricking:</b> plan #3, entrenamiento dividido concurrente y frecuencia ondulatoria con SNC fresco.</li>
+    <li><b>Tactical Barbell — Fighter Template:</b> estructura de las sesiones de fuerza máxima y del acondicionamiento continuo.</li>
+    <li><b>SAMI-X — Panantukan Origins &amp; Philosophy:</b> boxeo sucio filipino, destrucciones de miembros (gunting) y clinch en saco.</li>
+    <li><b>Guía Completa de Calistenia (Ayto. Aras de los Olmos):</b> rangos de dificultad y progresiones de pica, pino y fondos.</li>
+    <li><b>Don Heatrick — S&amp;C for Muay Thai 101:</b> justificación biomecánica del trabajo unilateral de pierna para estabilizar cadera en patadas rotacionales.</li>
+  </ul>
+  <p style="margin-top:18px">Manual híbrido V5 · combina «Rutina de Entreno» y «Rutina de Entreno · Combinaciones» en un solo documento, con protocolos concretados y vídeo de referencia en cada ejercicio.</p>
+</footer>
+</main>
+
+<button class="up" id="up" aria-label="Arriba">↑</button>
+
+<script>
+/* ============================ DATOS ============================ */
+const SEMANA = [
+{
+ id:"lunes", dia:"Lunes", tit:"Acrobacias base + Empuje calisténico · pesas + Cuello",
+ bloques:[
+  { h:"Bloque 1 · SNC fresco", n:"Nada más empezar la sesión, sin fatiga previa. Calienta 10 min: movilidad de tobillo y cadera, 20 saltos, 10 sentadillas.", ejs:[
+   {n:"Tornado Kick", a:"Cheat 360 Round",
+    p:["5 series × 3–5 intentos","por cada pierna","90 s de descanso"],
+    steps:[
+     "Guardia normal. La pierna que va a patear queda <b>atrás</b>.",
+     "<b>El «cheat»:</b> das un paso cruzado adelante con el pie trasero mientras giras 180° hacia atrás. Acabas momentáneamente de espaldas al objetivo.",
+     "Ese pie que cruzó se planta y empuja el suelo: despegas con <b>un solo pie</b>, tirando del brazo contrario hacia arriba para ganar altura.",
+     "En el aire completas el giro y sueltas la patada circular con el <b>empeine</b>, a la altura de la cabeza.",
+     "Aterrizas sobre la pierna que ha pateado, con la rodilla flexionada absorbiendo el impacto."
+    ],
+    key:"El giro empieza en el SUELO, no en el aire. Si intentas girar cuando ya estás arriba, llegas tarde y la patada sale corta. Localiza el objetivo por encima del hombro (spotting) antes de despegar.",
+    why:"Es la patada giratoria base de todo el sistema. El paso cruzado te enseña a convertir rotación horizontal en altura vertical, que es el mecanismo de todas las patadas 360.",
+    v:"IuQeTww3c3o", vt:"Sensei Seth · Tornado Kick desglosado paso a paso"},
+
+   {n:"360 Crescent Kick", a:"Pop 360",
+    p:["5 series × 3–5 intentos","por cada pierna","90 s de descanso"],
+    steps:[
+     "Pies paralelos a la anchura de hombros, cuerpo ligeramente en diagonal al objetivo.",
+     "Carga: flexiona rodillas y arma los dos brazos hacia el lado <b>contrario</b> al giro, como si tensaras un muelle.",
+     "<b>El «pop»:</b> despegas con LOS DOS PIES a la vez, lanzando los brazos en la dirección del giro. Sin paso previo.",
+     "En el aire la pierna de patada sube <b>recta</b> describiendo un arco de media luna que cruza la línea central.",
+     "Completas los 360° y aterrizas con los dos pies a la vez, absorbiendo con las rodillas."
+    ],
+    key:"La diferencia con el Tornado es exactamente esta: aquí no hay paso preparatorio, todo el impulso viene de la carga vertical con los dos pies. Si tocas suelo con un pie antes de despegar, estás haciendo un Tornado.",
+    why:"Máxima potencia vertical. Al despegar a dos pies generas más fuerza de reacción del suelo que en el tornado, lo que se traduce en la altura que necesitas para las acrobacias con giro completo.",
+    v:"wjwzjdYqLoc", vt:"Bob Reese · Pop 360 Crescent Kick"}
+  ]},
+  { h:"Bloque 2 · Mínimo 4 h después", n:"Fuerza de empuje y cuello. Calienta con 2 series ligeras de flexiones y círculos de hombro.", ejs:[
+   {n:"Fondos en paralelas lastrados", a:"Weighted Dips · sustituto de press de banca",
+    p:["4 series × 8 repeticiones","2 min de descanso"],
+    steps:[
+     "Cinturón de lastre o mochila cargada. Agarre neutro, brazos bloqueados arriba.",
+     "<b>Antes de bajar</b>, deprime las escápulas: hombros hacia abajo y lejos de las orejas. Mantén esa posición toda la serie.",
+     "Baja controlado hasta que el hombro quede ligeramente por debajo del codo (unos 90°).",
+     "Torso inclinado 15–30° hacia delante, codos rozando el cuerpo. No los abras en cruz.",
+     "Sube empujando hasta bloquear codos, sin encoger los hombros al final."
+    ],
+    key:"Si los hombros suben hacia las orejas en la posición baja, estás cargando el manguito rotador en la peor posición posible. Ahí es donde se rompe la gente. Escápulas abajo, siempre.",
+    why:"Sustituye al press de banca con más rango y más demanda de estabilidad escapular. Construye la potencia de empuje horizontal del cross y del codazo recto.",
+    v:"bD8z4Jyax90", vt:"Jacob Juul Hansen · El fondo lastrado perfecto (sin destrozarte el hombro)"},
+
+   {n:"Flexiones de pica elevadas", a:"Elevated Pike Push-ups",
+    p:["4 series × 10 repeticiones","90 s de descanso"],
+    steps:[
+     "Pies sobre un banco o silla, manos en el suelo, cadera muy alta: el cuerpo forma una <b>«V» invertida</b>.",
+     "Cuanto más vertical pongas la cadera, más peso cae sobre el hombro. Empieza con la cadera a 90°.",
+     "Baja llevando la <b>coronilla</b> hacia el suelo, entre las manos. No el pecho: la cabeza.",
+     "Codos apuntando hacia delante o a 45°, nunca abiertos en cruz.",
+     "Empuja hasta extender los codos manteniendo la V intacta. Sin que la cadera se hunda."
+    ],
+    key:"Si lo que baja es el pecho en lugar de la cabeza, estás haciendo una flexión declinada y has perdido el estímulo de hombro. La referencia es siempre la coronilla al suelo.",
+    why:"Es el paso previo directo al pino a pulso (handstand push-up). Construye la fuerza de empuje vertical que necesitas para aguantar el peso del cuerpo sobre los brazos en las inversiones de tricking.",
+    v:"Ajna6AxQdtw", vt:"Andrew Alinda · Pike Push Up y sus progresiones"},
+
+   {n:"Flexiones sobre nudillos / mangos", a:"Acondicionamiento de puño y muñeca",
+    p:["3 series × 12 repeticiones","60 s de descanso"],
+    steps:[
+     "Coloca los bastones o cuchillos de práctica en paralelo a la anchura de hombros y agárralos por el mango como si fueran push-up handles. <b>Si ruedan, hazlas directamente sobre los nudillos</b>: mismo efecto y más seguro.",
+     "La muñeca debe formar una <b>línea recta</b> con el antebrazo. Cero extensión, cero doblez.",
+     "El peso cae sobre los dos primeros nudillos (índice y corazón). Nunca sobre el meñique.",
+     "Cuerpo en tabla rígida: glúteo apretado, sin hundir la cadera.",
+     "Baja hasta que el pecho llegue a la altura del puño y sube. Empieza sobre alfombra o esterilla, no sobre baldosa."
+    ],
+    key:"El objetivo no es el pectoral, es alinear muñeca-puño-antebrazo bajo carga. Esa es exactamente la posición del impacto cuando golpeas sin guante, y la que evita que se te doble la muñeca al conectar.",
+    why:"Con bastón o cuchillo en la mano también genera una contracción isométrica brutal de agarre, que es lo que sostiene el arma cuando alguien intenta desarmarte.",
+    v:"z4eZIzNJD58", vt:"Heatrick Muay Thai · ¿Sirven de verdad las flexiones sobre nudillos?"},
+
+   {n:"Elevaciones laterales con mancuernas",
+    p:["4 series × 10–12 repeticiones","60 s de descanso"],
+    steps:[
+     "De pie, mancuernas a los lados, torso inclinado unos 10° hacia delante.",
+     "Sube guiando con el <b>codo</b>, no con la mano. La mano va por detrás del codo todo el recorrido.",
+     "Detente a la altura del hombro. Ni un centímetro más alto: por encima entra el trapecio.",
+     "Meñique ligeramente más alto que el pulgar, como si vaciaras una jarra, sin forzar la rotación.",
+     "Baja en 2–3 segundos controlando la caída. Sin balanceo de cadera: si necesitas impulso, el peso es excesivo."
+    ],
+    key:"El error universal es subir demasiado y con demasiado peso. Con 6–8 kg bien hechos crece más el deltoides que con 14 kg a base de tirones.",
+    why:"Redondea el deltoides medio y protege el complejo articular del hombro, que es lo que absorbe el impacto cada vez que bloqueas una patada o un golpe con la guardia alta.",
+    v:"v_ZkxWzYnMc", vt:"Jeff Nippard · Cómo construir deltoides laterales (técnica óptima)"},
+
+   {n:"Flexión frontal de cuello con disco",
+    p:["4 series × 12 repeticiones","tempo 2 s arriba / 3 s abajo","90 s de descanso"],
+    steps:[
+     "Túmbate boca arriba en un banco con la cabeza y el cuello <b>por fuera</b> del borde.",
+     "Disco envuelto en una toalla apoyado en la frente, sujeto con las dos manos para que no resbale.",
+     "Deja caer la cabeza hacia atrás hasta un rango cómodo (acabas mirando hacia atrás), controlando la bajada en 3 segundos.",
+     "Sube llevando la <b>barbilla hacia el pecho</b> en 2 segundos, sin tirones.",
+     "Empieza con 5 kg. Nunca llegues al fallo muscular."
+    ],
+    key:"Cuello = tempo lento siempre. Cero repeticiones explosivas, cero rebotes. Si notas mareo, hormigueo en los brazos o cualquier pinchazo, paras el ejercicio ese día.",
+    why:"Es el músculo que frena la aceleración de la cabeza cuando encajas un golpe. Un cuello fuerte reduce la rotación cerebral en el impacto: literalmente reduce el riesgo de KO.",
+    v:"gimeRpdqWQw", vt:"Jeff Nippard · Entrenamiento de cuello (flexión, extensión y lateral con disco)"}
+  ]}
+ ]
+},
+
+{
+ id:"martes", dia:"Martes", tit:"Activación de armas + Saco de combate + Tracción pesada",
+ bloques:[
+  { h:"Bloque 1 · Armas y saco", n:"Metodología inversa del Kali: el arma SIEMPRE antes que la mano vacía. Manipular un arma primero acelera la coordinación motora fina y esa agilidad se transfiere al puño.", ejs:[
+   {n:"Activación con cuchillo de práctica", a:"Kali · los 5 ángulos básicos",
+    p:["5 series × 3 minutos","15 min continuos"],
+    steps:[
+     "Guardia: cuchillo en la mano fuerte, <b>mano viva</b> (la otra) delante del esternón, nunca colgando muerta.",
+     "<b>Ángulo 1</b> — tajo diagonal descendente de tu lado alto derecho hacia el bajo izquierdo (cuello / clavícula).",
+     "<b>Ángulo 2</b> — tajo diagonal descendente desde tu alto izquierdo hacia el bajo derecho.",
+     "<b>Ángulo 3</b> — horizontal a la altura de la cintura, de derecha a izquierda (hígado / flotantes).",
+     "<b>Ángulo 4</b> — horizontal a la altura de la cintura, de izquierda a derecha.",
+     "<b>Ángulo 5</b> — estocada recta al plexo solar, avanzando con el pie del mismo lado.",
+     "Encadena 1-2-3-4-5 en bucle. <b>Series 1 y 2:</b> lento y perfecto. <b>Series 3 y 4:</b> velocidad media, sumando el desplazamiento en triángulo. <b>Serie 5:</b> explosivo.",
+     "En cada corte, la mano viva hace algo: chequea (empuja el brazo del rival imaginario) o cubre la línea central."
+    ],
+    key:"La mano viva es lo que separa el Kali del baile con un palo. Si en algún momento se te queda quieta o pegada al cuerpo, para y repite la serie.",
+    why:"Manipular el arma primero programa los reflejos viso-motores y el control de la línea central antes de que el sistema nervioso se sature con el saco. Esa precisión se transfiere después al combate a mano vacía.",
+    v:"dOt4nq3A_DI", vt:"Elite Academy · Sistema de numeración Lacoste, ángulos 1–12"},
+
+   {n:"Boxeo en saco", a:"Combo 1-2-3 + esquiva + uppercut",
+    p:["4 rondas × 3 minutos","1 min de descanso"],
+    steps:[
+     "<b>Jab (1):</b> extiende el brazo adelantado recto, el hombro sube y tapa el mentón, el puño rota al impactar.",
+     "<b>Cross (2):</b> pivota el pie trasero como si aplastaras un cigarro; la cadera gira y el puño trasero sale recto por el centro.",
+     "<b>Hook (3):</b> codo a 90° en plano horizontal. Giras en bloque (pie → cadera → hombro → puño). No lanzas el brazo suelto.",
+     "<b>Esquiva lateral:</b> flexionas rodillas y sacas la cabeza de la línea central hacia fuera. La esquiva es con las piernas, no doblando la cintura.",
+     "<b>Uppercut de contraataque:</b> bajas ligeramente el hombro y subes el puño desde abajo por el centro, con la palma hacia ti.",
+     "<b>Ritmo:</b> 6–8 combinaciones por minuto. Entre combinación y combinación te mueves alrededor del saco. No te quedes plantado delante."
+    ],
+    key:"El saco no te devuelve golpes, así que tienes que fabricarte tú la amenaza: después de cada combinación, esquiva o pivota como si te fueran a contestar. Si no, entrenas a quedarte parado.",
+    why:"El 1-2-3 es el esqueleto de todo el boxeo. Fija la guardia rival al frente con los rectos y el gancho entra por el flanco ciego. Desarróllalo completo en el Arsenal, combinaciones A a D.",
+    v:"rc6C5boxcwk", vt:"Tony Jeffries · Gancho con pivote en el saco pesado"},
+
+   {n:"Panantukan en saco", a:"Destrucción de extremidades · Gunting",
+    p:["4 rondas × 3 minutos","R1 y R3 lado derecho · R2 y R4 lado izquierdo"],
+    steps:[
+     "Trabajas el saco <b>como si fuera el brazo del rival</b>, no su cabeza. Ese es el cambio mental que hace que este drill funcione en solitario.",
+     "<b>Parry exterior:</b> desvías con la palma de la mano viva hacia fuera, como quitando una cortina de un manotazo.",
+     "<b>Gunting (la tijera):</b> en el MISMO tiempo, impactas con el codo o los nudillos donde estaría su bíceps — tercio medio del brazo. En el saco: golpe corto y seco de nudillos a la altura del pecho.",
+     "<b>Puño de martillo descendente:</b> dejas caer la base carnosa del puño (el canto, no los nudillos) sobre la mandíbula imaginaria.",
+     "<b>Codazo horizontal</b> de cierre a corta distancia.",
+     "<b>Low kick</b> de salida y pivotas fuera del centro.",
+     "Cada ciclo dura unos 2 segundos. Encadena 10–12 ciclos por minuto."
+    ],
+    key:"El gunting es <b>simultáneo</b>: desvías y golpeas en el mismo tiempo, no uno detrás del otro. Si primero paras y luego pegas, has perdido el tempo que hace que la técnica valga algo.",
+    why:"Inhabilita el brazo con el que el rival ataca mediante traumatismo nervioso: el bíceps y el nervio radial dejan de responder. Anulas su arma en vez de esperar a que se canse.",
+    v:"xQAQkEsv-X0", vt:"FMA Academy · 4 destrucciones de codo + golpe de hombro"}
+  ]},
+  { h:"Bloque 2 · Mínimo 4 h después", n:"Tracción pesada. Equilibra el volumen de empuje del lunes y contrarresta la rotación interna de hombro que provoca la guardia cerrada.", ejs:[
+   {n:"Dominadas pronas lastradas", a:"Weighted Pull-ups",
+    p:["4 series × 6–8 repeticiones","2 min de descanso"],
+    steps:[
+     "Agarre prono (palmas hacia fuera), algo más ancho que los hombros. Cinturón de lastre entre las piernas.",
+     "Empieza desde <b>brazos completamente extendidos</b>, colgado muerto. Sin rebote.",
+     "Primer movimiento: deprime las escápulas (baja los hombros) <b>antes</b> de doblar el codo.",
+     "Tira llevando los codos hacia las costillas hasta pasar la barbilla claramente por encima de la barra.",
+     "Baja controlado en 2–3 s hasta la extensión completa. El rango parcial no cuenta.",
+     "Mantén las piernas juntas y ligeramente adelante, con el core apretado: nada de kipping."
+    ],
+    key:"Rango completo o no cuenta. La mitad de la gente que dice hacer dominadas lastradas hace medios recorridos con el lastre balanceándose.",
+    why:"Fuerza máxima de tracción: es exactamente lo que usas para controlar el clinch de Muay Thai y para el grappling. Además compensa todo el trabajo de empuje del lunes.",
+    v:"qj4PQZFJDIo", vt:"Jacob Juul Hansen · Cómo subir tu dominada lastrada"},
+
+   {n:"Remo con barra inclinado", a:"Bent-Over Row",
+    p:["4 series × 8–10 repeticiones","2 min de descanso"],
+    steps:[
+     "Pies a la anchura de cadera, barra sobre el medio del pie. Agarre prono un poco más ancho que los hombros.",
+     "Bisagra de cadera: empuja el culo hacia atrás manteniendo la espalda <b>plana</b>, hasta un torso de 15–45° sobre la horizontal.",
+     "Aprieta el core y bloquea esa posición. El torso no sube ni baja durante la serie.",
+     "Tira la barra hacia el <b>ombligo / abdomen bajo</b>, no hacia el pecho, llevando los codos hacia atrás pegados al cuerpo.",
+     "Aprieta las escápulas 1 segundo arriba y baja en 2–3 s controlando."
+    ],
+    key:"Si el torso se levanta para ayudar a subir el peso, has convertido el remo en un peso muerto malo. Antes de subir kilos, comprueba que el ángulo del torso no se mueve.",
+    why:"Fortalece la espalda media y el agarre, y equilibra la rotación interna del hombro que genera pasar horas con la guardia cerrada. Es prevención de lesión de hombro, no estética.",
+    v:"kBWAon7ItDw", vt:"Jeremy Ethier · Remo con barra correcto (errores más comunes)"},
+
+   {n:"Extensión posterior de cuello con disco",
+    p:["4 series × 12 repeticiones","tempo 2 s / 3 s","90 s de descanso"],
+    steps:[
+     "Túmbate <b>boca abajo</b> en el banco, con la cabeza y el cuello por fuera del borde.",
+     "Disco envuelto en toalla apoyado en la nuca, sujeto con las dos manos.",
+     "Deja caer la barbilla hacia el pecho controlando 3 segundos.",
+     "Sube extendiendo el cuello hasta mirar al frente, en 2 segundos. No hiperextiendas mirando al techo.",
+     "Mismo peso que la flexión frontal o algo menos. Nunca al fallo."
+    ],
+    key:"El rango va de barbilla-al-pecho hasta mirada al frente. Pasarte de ahí y echar la cabeza atrás comprime las cervicales sin ganar nada.",
+    why:"Estabiliza las cervicales contra proyecciones, agarres de clinch y sacudidas de cabeza. Junto con la flexión frontal y la lateral del viernes te da estabilidad tridimensional completa.",
+    v:"gimeRpdqWQw", vt:"Jeff Nippard · Entrenamiento de cuello (flexión, extensión y lateral con disco)"}
+  ]}
+ ]
+},
+
+{
+ id:"miercoles", dia:"Miércoles", tit:"Acrobacias de suelo + Kali Filipino técnico",
+ bloques:[
+  { h:"Sesión única · técnica pura", n:"Día sin fuerza pesada. Todo es coordinación fina y control del cuerpo, así que puedes encadenar los bloques sin esperar 4 h.", ejs:[
+   {n:"Butterfly Kick", a:"B-Kick",
+    p:["5 series × 5 intentos","por cada lado","descanso libre"],
+    steps:[
+     "Arranque en diagonal: pie de despegue adelantado, cuerpo abierto al lado hacia el que vas a girar.",
+     "Baja el torso lanzándolo <b>plano y paralelo al suelo</b>, como si te tiraras de cabeza en horizontal. Este es el gesto que la gente no se atreve a hacer.",
+     "La primera pierna sube en arco hacia atrás mientras el torso baja: es un balancín, una cosa sube porque la otra baja.",
+     "La segunda pierna despega y sigue a la primera. En el punto alto estás horizontal en el aire.",
+     "Aterrizas primero con la pierna de despegue, absorbiendo con la rodilla, y sigues el giro para no frenar en seco."
+    ],
+    key:"Si intentas saltar hacia ARRIBA, nunca sale. El butterfly es un lanzamiento HORIZONTAL del torso: la altura aparece sola como consecuencia del arco de las piernas.",
+    why:"Es la acrobacia horizontal base del tricking y la puerta de entrada al B-Twist. Además te enseña a perder el miedo a poner el torso en horizontal, que es lo que bloquea a casi todo el mundo.",
+    v:"6_-K7LwLV2Q", vt:"Hadyn Wiseman · Butterfly Kick para principiantes"},
+
+   {n:"Macaco de Capoeira",
+    p:["20 min de práctica fluida","series de 6–8 intentos con pausa"],
+    steps:[
+     "Empiezas en cuclillas profundas, pies planos, peso repartido.",
+     "Lanzas <b>una mano hacia atrás</b>, apoyándola en el suelo con los dedos apuntando hacia tus pies (esto es clave, si apuntan hacia fuera la muñeca sufre).",
+     "Empujas la cadera hacia el cielo mientras la pierna contraria a la mano de apoyo se lanza arriba.",
+     "Pasas por una posición de <b>pino lateral</b> momentánea con las dos manos en el suelo.",
+     "Caes con los pies y vuelves a cuclillas, listo para encadenar otro.",
+     "Trabaja los dos lados desde el principio. El lado malo es el que te va a costar y por eso hay que empezarlo ya."
+    ],
+    key:"Practica primero el apoyo de la mano atrás sin salto: agáchate, coloca la mano, comprueba la orientación de los dedos y el peso. La muñeca es lo que se lesiona en este movimiento.",
+    why:"Es la inversión más útil del programa: te da control del cuerpo cabeza abajo desde una posición baja, que es exactamente lo que necesitas para las esquivas bajas del sábado.",
+    v:"35lL_6I0Wbg", vt:"Xplaining Capoeira · Macaco fácil y rápido (español)"},
+
+   {n:"Desplazamiento angular en triángulo", a:"Kali · V-Step ofensivo y reverso",
+    p:["6 rondas × 3 minutos","1 min de descanso"],
+    steps:[
+     "Marca en el suelo un triángulo imaginario (o con cinta) de unos 60–70 cm de lado. Tú estás en un vértice.",
+     "<b>Triángulo ofensivo (macho):</b> desde la guardia, avanzas en diagonal a 45° hacia uno de los vértices delanteros. Estás entrando, pero fuera de la línea de ataque.",
+     "<b>Triángulo reverso (hembra):</b> retrocedes en diagonal a 45° hacia atrás, evadiendo la línea central sin retroceder en línea recta.",
+     "El pie de atrás <b>nunca cruza</b> por delante del de delante. Siempre paso-arrastre, no pasos cruzados.",
+     "Mantén el perfil bajo: rodillas flexionadas, centro de gravedad estable, cabeza al mismo nivel todo el recorrido.",
+     "<b>Estructura de las rondas:</b> R1-R2 solo pies. R3-R4 pies + un bastón cortando en cada llegada. R5-R6 a velocidad de combate, alternando ofensivo y reverso al azar."
+    ],
+    key:"Si al desplazarte tu cabeza sube y baja, te están viendo venir. El objetivo es moverte como si llevaras un vaso lleno en la cabeza.",
+    why:"En Kali no bloqueas un arma: sales de su radio. El juego de pies triangular es lo que te saca de la línea del filo, y a la vez te deja en un ángulo donde tú sí llegas.",
+    v:"L3MA50MNVz8", vt:"Progressive Combat Systems · Triángulo macho y hembra + aplicaciones"},
+
+   {n:"Sinawali abierto de 4 tiempos", a:"Doble bastón",
+    p:["15 minutos continuos","sin parar salvo error"],
+    steps:[
+     "Un bastón en cada mano, guardia media, codos despegados del cuerpo.",
+     "<b>Tiempo 1:</b> corte diagonal alto con la mano derecha, cruzando hacia tu izquierda.",
+     "<b>Tiempo 2:</b> corte diagonal alto con la mano izquierda, cruzando hacia tu derecha, mientras la derecha se recoge.",
+     "<b>Tiempo 3:</b> corte bajo con la derecha (a la altura de la rodilla).",
+     "<b>Tiempo 4:</b> corte bajo con la izquierda.",
+     "Bucle continuo 1-2-3-4. Cuando lo tengas fluido, súbelo de velocidad hasta que falles, baja un punto y mantén ahí.",
+     "Cuenta en voz alta los tiempos. Suena ridículo pero es lo que sincroniza los dos hemisferios."
+    ],
+    key:"El error no es fallar: es parar cuando fallas. Si te trabas, sigues desde donde estés. La plasticidad neural se construye en la recuperación del error, no en la repetición perfecta.",
+    why:"Coordinación bimanual desfasada: las dos manos hacen cosas distintas a destiempo. Es de los estímulos más potentes que existen para la coordinación motora fina, y crea una barrera continua de impactos.",
+    v:"vpxxsrEBqGo", vt:"Kali Center · Sinawali de doble bastón, la forma más rápida de aprenderlo"},
+
+   {n:"Drills de cuchillo: Waslik + contraataque",
+    p:["15 minutos continuos","alterna lado cada 3 min"],
+    steps:[
+     "<b>Waslik</b> = descarte defensivo de la extremidad con el antebrazo. Visualiza el brazo del rival entrando recto hacia ti.",
+     "Con el antebrazo de la mano viva, <b>barres su brazo hacia abajo y hacia fuera</b>, deprimiendo su guardia. El movimiento es corto y seco, no un manotazo amplio.",
+     "En el mismo tiempo que barres, el cuchillo ya está saliendo: <b>estocada de contra</b> al hueco que has abierto (torso, garganta).",
+     "Recuperas el cuchillo a la guardia y vuelves a la posición inicial.",
+     "Súmale el paso en triángulo: barres mientras entras a 45°, no de frente.",
+     "Practica con un compañero imaginario a distancia real: marca en el suelo dónde estaría y respeta esa distancia."
+    ],
+    key:"Barrer y clavar es <b>un solo tiempo</b>. Si haces «paro… ahora ataco», el rival ya ha recuperado la guardia. Trabaja lento hasta que las dos manos salgan a la vez, y solo entonces sube velocidad.",
+    why:"Es el mismo principio que el gunting del martes pero con filo: deprimes la guardia enemiga y entras por el hueco antes de que la reconstruya.",
+    v:"TXyA_7tkmvg", vt:"FMA Pulse · Hubad Lubad, el drill base de descarte de extremidad"}
+  ]}
+ ]
+},
+
+{
+ id:"jueves", dia:"Jueves", tit:"Cardio regenerativo + Flexibilidad activa",
+ bloques:[
+  { h:"Descanso activo", n:"Hoy no hay fuerza ni impacto. El objetivo es recuperar, no acumular fatiga.", ejs:[
+   {n:"Fighter Run", a:"Carrera de resistencia aeróbica · Zona 2",
+    p:["40–50 minutos continuos","frecuencia cardíaca &lt; 144 lpm"],
+    steps:[
+     "Trote suave manteniendo las pulsaciones <b>estrictamente por debajo de 144 lpm</b>. Necesitas pulsómetro; el reloj de muñeca vale.",
+     "<b>Test rápido sin pulsómetro:</b> tienes que poder mantener una conversación completa sin quedarte sin aire. Si jadeas, vas demasiado rápido.",
+     "Si al subir una cuesta te pasas de 144, <b>camina</b>. Bajar el ritmo hasta andar es parte del protocolo, no un fracaso.",
+     "Zancada corta y cadencia alta (unos 170–180 pasos por minuto) para reducir el impacto en rodilla y tobillo.",
+     "Los primeros 5 min son calentamiento progresivo y los últimos 5, enfriamiento."
+    ],
+    key:"La tentación es correr más rápido porque «144 se siente muy lento». Precisamente por eso funciona: si subes de zona, entras en un estímulo que compite con tu entrenamiento de fuerza en vez de complementarlo.",
+    why:"Desarrolla capilarización y densidad mitocondrial: la base aeróbica que determina cuánto tardas en recuperarte <b>entre asaltos</b>. No te hace más explosivo, te hace repetir explosividad más veces.",
+    v:"L5J6sgQLvuE", vt:"Dr. Andrew Huberman · Por qué y cómo hacer cardio en Zona 2"},
+
+   {n:"Rutina de flexibilidad activa de Taekwondo",
+    p:["15–20 minutos","30–45 s por posición","2 rondas"],
+    steps:[
+     "<b>Mariposa:</b> sentado, plantas de los pies juntas, talones cerca de la ingle. Empuja las rodillas al suelo con los codos. 45 s.",
+     "<b>Alcance de isquiotibiales sentado:</b> piernas rectas juntas, espalda plana, te doblas desde la CADERA (no curvando la espalda) hacia los pies. 45 s.",
+     "<b>Split frontal asistido:</b> una pierna adelante y otra atrás, manos en el suelo o en una silla para controlar cuánto peso bajas. 45 s por lado.",
+     "<b>Split lateral contra pared:</b> tumbado boca arriba con el culo pegado a la pared, piernas arriba y abiertas en V, dejando que la gravedad trabaje. 60 s.",
+     "<b>Postura de rana (frog pose):</b> a cuatro patas, rodillas muy abiertas a 90°, tobillos en línea con las rodillas, bajas la cadera hacia atrás. 45 s. Es la que más rango de patada te va a dar.",
+     "<b>Activo, no pasivo:</b> en cada posición, contrae 5 s empujando contra el suelo y relaja 10 s ganando rango. Repite 3 veces."
+    ],
+    key:"La contracción-relajación (PNF) es lo que convierte esto en flexibilidad <b>activa</b> y utilizable en una patada. Estirar pasivamente 20 min te da rango que luego no controlas.",
+    why:"El rango de patada alta de Muay Thai y de las acrobacias sale de aquí. Sin este día, el tornado y el butterfly se te quedan bajos por limitación de cadera, no por falta de fuerza.",
+    v:"r5_p4cCqk-k", vt:"Taekwondo Inteligente · Rutina completa para patear más alto (español)"}
+  ]}
+ ]
+},
+
+{
+ id:"viernes", dia:"Viernes", tit:"Acrobacias avanzadas + Piernas + Core abdominal",
+ bloques:[
+  { h:"Bloque 1 · SNC fresco", n:"El combo encadenado exige el sistema nervioso al 100%. Nunca lo hagas después de las piernas.", ejs:[
+   {n:"Combo de Tricking", a:"Tornado → Scoot → Aerial",
+    p:["20 minutos de práctica continua","series de 5–6 intentos con pausa larga"],
+    steps:[
+     "<b>Fase 1 — Tornado Kick:</b> lo ejecutas como el lunes, pero en vez de aterrizar y parar, caes en <b>hyperstance</b>: pierna de patada delante flexionada, torso bajo, listo para seguir.",
+     "<b>Fase 2 — Scoot:</b> desde esa posición baja, cambias el peso arrastrando el pie trasero hacia delante en un paso de suelo bajo y rápido. Es una transición, no un truco: sirve para reorientar el cuerpo y conservar la inercia del giro.",
+     "<b>Fase 3 — Aerial:</b> el scoot te deja en la posición exacta de despegue de la rueda sin manos. Lanzas el torso lateralmente, la primera pierna sube en tijera y pasas por encima <b>sin tocar el suelo con las manos</b>.",
+     "Aterrizas con la segunda pierna y absorbes.",
+     "<b>Cómo montarlo:</b> semana 1–2 practica cada pieza por separado. Semana 3 une Tornado→Scoot. Semana 4 une Scoot→Aerial. Solo entonces las tres.",
+     "Si no tienes el Aerial todavía, sustitúyelo por una rueda lateral normal y sigue el mismo encadenamiento."
+    ],
+    key:"El combo se rompe casi siempre en el <b>scoot</b>, porque la gente aterriza el tornado alto y erguido. Si no caes bajo, no hay transición posible. Aterriza con la cadera hundida.",
+    why:"Encadenar es lo que separa hacer trucos de hacer tricking. Enseña a tu sistema nervioso a conservar y redirigir la inercia en vez de crear impulso nuevo desde cero cada vez.",
+    v:"3OrRp8gfr9I", vt:"Zak Ferguson · Cómo hacer un Scoot (la pieza que une el combo)",
+    v2:"d39xLrtOtFQ", vt2:"Ginger Ninja Trickster · Aerial / rueda sin manos"}
+  ]},
+  { h:"Bloque 2 · Mínimo 4 h después", n:"Fuerza unilateral de pierna y core antirrotacional. Esto es lo que estabiliza tu cadera en las patadas circulares.", ejs:[
+   {n:"Pistol Squat", a:"Sentadilla a una pierna",
+    p:["4 series × 6 repeticiones","por cada pierna","2 min de descanso"],
+    steps:[
+     "De pie sobre una pierna, la otra extendida al frente lo más recta posible.",
+     "Brazos al frente como contrapeso. Este detalle no es opcional: sin contrapeso te caes hacia atrás.",
+     "Baja controlado manteniendo el <b>talón pegado al suelo</b>. Si se levanta, te falta movilidad de tobillo (mete una cuña o un disco fino bajo el talón).",
+     "Baja hasta que el glúteo casi toque el gemelo, sin rebotar en el fondo.",
+     "Sube empujando desde el <b>talón</b>, sin que la rodilla se vaya hacia dentro.",
+     "<b>Si pierdes el equilibrio:</b> sujétate ligeramente a un poste o marco de puerta con una mano. Asistir es progresar; hacerla mal, no."
+    ],
+    key:"La rodilla que colapsa hacia dentro es la señal de que el glúteo medio no aguanta. Baja el rango o asístete, pero no la hagas con la rodilla en valgo.",
+    why:"Fuerza unilateral real y equilibrio en apoyo monopodal: exactamente el patrón de la pierna de apoyo cuando pateas. Además detecta y corrige asimetrías que una sentadilla bilateral esconde.",
+    v:"vq5-vdgJc0I", vt:"Squat University · Progresión paso a paso para tu primer pistol squat"},
+
+   {n:"Sentadilla búlgara con mancuernas",
+    p:["4 series × 10 repeticiones","por cada pierna","pausa isométrica de 2 s abajo"],
+    steps:[
+     "Pie retrasado apoyado en un banco (empeine o punta, lo que te resulte cómodo). El banco a la altura de la rodilla o algo por debajo.",
+     "Pie delantero lo bastante adelantado como para que, al bajar, la <b>tibia quede casi vertical</b> y la rodilla no rebase mucho la punta.",
+     "Mancuerna en cada mano, torso ligeramente inclinado hacia delante para cargar más glúteo.",
+     "Baja hasta que la rodilla trasera quede a un par de dedos del suelo y <b>mantén 2 segundos ahí abajo</b>. Esa pausa es el ejercicio.",
+     "Sube empujando con el talón de la pierna delantera, sin ayudarte con la de atrás.",
+     "La pierna trasera solo estabiliza. Si notas que empuja, adelanta más el pie delantero."
+    ],
+    key:"La pausa isométrica de 2 s abajo es lo que elimina el rebote y obliga al glúteo medio a estabilizar. Sin ella esto es medio ejercicio.",
+    why:"Fortalece el glúteo medio y los abductores de cadera, que es el grupo que estabiliza la pelvis durante las patadas circulares y los rodillazos de Muay Thai. Es la razón biomecánica de que este día exista.",
+    v:"-4LVK1crLSw", vt:"Squat University · Tutorial completo de la búlgara"},
+
+   {n:"Leg Raises colgado", a:"Elevaciones de piernas en barra",
+    p:["4 series × 8–10 repeticiones","90 s de descanso"],
+    steps:[
+     "Colgado de la barra con agarre prono, hombros <b>activos</b> (no colgando muerto del hueso).",
+     "Antes de subir las piernas, inclina ligeramente la pelvis hacia atrás (retroversión). Ahí es donde se activa el abdomen en vez del psoas.",
+     "Sube las piernas <b>rectas</b> y controladas hasta tocar la barra con los pies.",
+     "Baja en 3 segundos. La bajada lenta es donde está el 80% del beneficio.",
+     "Cero balanceo. Si el cuerpo se columpia, reduce el rango: rodillas al pecho hasta que controles.",
+     "<b>Progresión:</b> rodillas al pecho → piernas rectas a 90° → toes to bar."
+    ],
+    key:"Si te balanceas, no estás entrenando el abdomen: estás usando el reflejo elástico. Mejor 6 repeticiones sin balanceo que 12 columpiándote.",
+    why:"Compresión abdominal y fuerza flexora de cadera: es el motor de los rodillazos y lo que te permite recoger la rodilla alta antes de soltar la patada.",
+    v:"4MVpTUTqDgg", vt:"Performance Revolution · Hanging Leg Raise (toes to bar)"},
+
+   {n:"Windshield Wipers", a:"Limpiaparabrisas",
+    p:["3 series × 10 repeticiones","5 por lado","90 s de descanso"],
+    steps:[
+     "<b>Versión en barra (avanzada):</b> colgado, sube las piernas rectas hasta unos 90° o hasta la barra.",
+     "Llévalas de un lado al otro describiendo un arco, como el limpiaparabrisas de un coche, controlando el movimiento en los dos sentidos.",
+     "Los hombros y el pecho se mantienen firmes frente a la barra: solo rota la cadera y el tronco bajo.",
+     "<b>Versión en suelo (empieza aquí):</b> tumbado boca arriba, brazos en cruz pegados al suelo, piernas rectas a 90°. Bájalas hacia un lado sin que el hombro contrario se despegue del suelo.",
+     "Detente a unos 15 cm del suelo y vuelve. El objetivo es <b>resistir</b> la caída, no llegar abajo.",
+     "Respira: exhala al llevar las piernas al lado."
+    ],
+    key:"El hombro contrario despegándose del suelo (o del plano de la barra) es el fallo típico. En cuanto se levanta, has dejado de trabajar antirrotación y estás girando entero.",
+    why:"Fuerza de core oblicua y <b>antirrotación</b>: es lo que transmite la potencia de la cadera al puño en el cross y al pie en la patada circular sin que se pierda energía por el camino.",
+    v:"ygwy2b2marI", vt:"Urbacise · Hanging Windshield Wiper paso a paso"},
+
+   {n:"Flexión lateral de cuello con disco",
+    p:["4 series × 12 repeticiones","por cada lado","tempo 2 s / 3 s"],
+    steps:[
+     "Túmbate <b>de lado</b> en el banco, con la cabeza por fuera del borde y el cuerpo alineado.",
+     "Disco envuelto en toalla apoyado sobre la sien, sujeto con la mano de arriba.",
+     "Deja caer la cabeza hacia el suelo controlando 3 segundos.",
+     "Sube llevando la oreja hacia el hombro en 2 segundos. Rango corto: el cuello lateral tiene poco recorrido.",
+     "Cambia de lado. Empieza con menos peso que en flexión y extensión: es el eje más débil."
+    ],
+    key:"Es el eje más débil de los tres y el que más gente se salta. Precisamente por eso es el que falla cuando alguien te agarra la nuca en el clinch.",
+    why:"Completa la estabilidad tridimensional del cuello. Junto con la flexión frontal (lunes) y la extensión posterior (martes), es lo que aguanta el clinch de Muay Thai y las sacudidas laterales de cabeza.",
+    v:"gimeRpdqWQw", vt:"Jeff Nippard · Entrenamiento de cuello (flexión, extensión y lateral con disco)"}
+  ]}
+ ]
+},
+
+{
+ id:"sabado", dia:"Sábado", tit:"Simulación de combate + Acondicionamiento HIC",
+ bloques:[
+  { h:"Bloque 1 · Sombra mixta de integración", n:"Aquí es donde todo lo demás se junta. 8 rondas de 3 min con 1 min de descanso, rotando disciplina cada ronda.", ejs:[
+   {n:"Sombra mixta de integración híbrida", a:"8 rondas rotando disciplina",
+    p:["8 rondas × 3 minutos","1 min de descanso","con saco y en sombra"],
+    steps:[
+     "<b>R1 · Boxeo (saco):</b> combinaciones A y B del Arsenal. 1-2-3 + pivot, y cambio de nivel al hígado. Ritmo alto, movimiento constante alrededor del saco.",
+     "<b>R2 · Kali cuchillo (sombra):</b> los 5 ángulos con desplazamiento triangular y contraataques de Waslik. Distancia larga.",
+     "<b>R3 · Esquivas de Capoeira (sombra):</b> ver el desglose completo en el ejercicio siguiente. No improvises: sigue el guion.",
+     "<b>R4 · Boxeo (saco):</b> combinaciones C y D. Slip exterior y roll en U con remate.",
+     "<b>R5 · Kali / Panantukan (saco):</b> gunting, martillo descendente y codazos. Trata el saco como el brazo del rival.",
+     "<b>R6 · Esquivas de Capoeira (sombra).</b>",
+     "<b>R7 · Muay Thai (saco):</b> combinaciones A, B y C del Arsenal. Secuencia holandesa, shin check y teep + rodilla volada.",
+     "<b>R8 · Libre (saco):</b> mezcla todo sin guion. Aquí es donde compruebas qué has integrado de verdad y qué no."
+    ],
+    key:"El fallo de la sombra en solitario es entrenar sin oponente mental. En cada ronda decide <b>antes de empezar</b> qué tipo de rival estás visualizando (uno que presiona, uno que sale, uno más alto) y reacciona a él.",
+    why:"El entrenamiento aislado por disciplina crea compartimentos estancos. Esta sesión los rompe: te obliga a cambiar de sistema de distancia y de arma sobre la marcha, que es lo que pasa en un combate real.",
+    v:"WRBdhcoqa_w", vt:"Tony Jeffries · 4 formas de hacer sombra como un campeón"},
+
+   {n:"Esquivas bajas de Capoeira", a:"Desglose completo · rondas 3 y 6",
+    p:["2 rondas × 3 minutos","dentro de la sombra mixta","alterna lado cada 30 s"],
+    steps:[
+     "<b>0:00–0:30 · Ginga.</b> El paso base. Pies en triángulo, pasas el peso de una pierna a otra retrocediendo alternativamente una pierna, con el brazo del mismo lado subiendo a cubrir la cara. Nunca te quedas quieto. Cadencia constante, como un metrónomo.",
+     "<b>0:30–1:00 · Cocorinha.</b> Desde la ginga, <b>te agachas de golpe en cuclillas</b> apoyando una mano en el suelo y cubriendo la cabeza con el otro brazo. Es la esquiva para pasar por debajo de una patada alta o circular. Sube inmediatamente a ginga. 10–12 repeticiones alternando lado.",
+     "<b>1:00–1:30 · Esquiva Baixa.</b> Bajas el centro de gravedad flexionando <b>una</b> pierna profundamente mientras la otra queda extendida al lado, y apoyas la palma de la mano en el suelo junto al pie flexionado. El torso queda por debajo de la línea de un golpe alto. Vuelta a ginga. 10 repeticiones por lado.",
+     "<b>1:30–2:00 · Negativa.</b> Desde la esquiva baixa, dejas caer el glúteo hasta apoyarlo casi en el suelo, con una pierna extendida al frente rasante y el antebrazo del mismo lado protegiendo la cara. Es la posición más baja y la que te deja lista la patada de barrido. 8 repeticiones por lado.",
+     "<b>2:00–2:30 · Encadenado defensivo.</b> Ginga → Cocorinha → Ginga → Esquiva Baixa → Ginga → Negativa → Ginga. Bucle continuo. Ahora sí, fluido y sin pensar.",
+     "<b>2:30–3:00 · La Catapulta (defensa → ataque).</b> Ginga → Esquiva Baixa (bajas bajo el golpe, palma en el suelo) → <b>Meia Lua de Compasso</b>: usas el resorte de las piernas para lanzar el talón en arco por encima, con las dos manos en el suelo y la mirada buscando el objetivo entre tus brazos → vuelves a ginga. 6–8 repeticiones alternando lado."
+    ],
+    key:"El error es hacer las esquivas como si fueran ejercicio de suelo: lentas y sin intención. <b>Cada esquiva tiene que empezar desde la ginga y volver a la ginga.</b> El movimiento no es la postura, es la transición.",
+    why:"En el manual original esto ponía solo «esquivas bajas de capoeira», que no te dice ni qué esquiva, ni cuántas, ni cuándo. Estas cuatro (cocorinha, baixa, negativa y la catapulta a meia lua) son las que aportan algo al combate de contacto: pasar por debajo de la línea alta y salir con potencia desde abajo, un ángulo que ni el boxeo ni el Muay Thai te dan.",
+    v:"ftYjPNhP81M", vt:"Iniciasport · Todas las esquivas base de Capoeira (español)",
+    v2:"3ahSJOp8VB8", vt2:"Move4Freedom · Meia Lua de Compasso paso a paso (español)"}
+  ]},
+  { h:"Bloque 2 · Circuito HIC", n:"Alta intensidad. Simula la fatiga neurológica del final de un combate. Puedes hacerlo justo después de la sombra, no necesita las 4 h.", ejs:[
+   {n:"Circuito Táctico HIC", a:"Fatiga de combate real",
+    p:["3–5 rondas completas","2 min de descanso entre rondas","sin descanso dentro de la ronda"],
+    steps:[
+     "<b>10 Burpees explosivos.</b> Desde de pie: manos al suelo, salto de pies atrás a plancha, pecho al suelo, empuje, salto de pies adelante, salto vertical con palmada arriba. Sin curvar la lumbar al caer en plancha.",
+     "<b>Sprint de rodillas altas en el sitio · 6 segundos a máxima intensidad.</b> Rodillas por encima de la altura de la cadera, apoyo en metatarso, brazos bombeando como si corrieras de verdad. 6 segundos significa 6 segundos <b>al 100%</b>, no 6 segundos trotando.",
+     "<b>15 Jump Squats explosivas.</b> Sentadilla hasta paralelo, extensión explosiva de cadera y salto vertical, aterrizaje suave amortiguando con rodilla y cadera antes de bajar de nuevo. Nunca aterrices con las piernas rígidas.",
+     "Encadenas los tres <b>sin descanso</b>. Eso es una ronda.",
+     "2 minutos de descanso y repites. Empieza por 3 rondas y sube a 5 conforme aguantes.",
+     "<b>Criterio de parada:</b> si la técnica del burpee se rompe (lumbar hundida, rodillas colapsando en el jump squat), esa es tu última ronda del día."
+    ],
+    key:"El circuito solo funciona si el sprint de rodillas altas es de verdad al máximo. Es el único tramo donde vacías el sistema anaeróbico aláctico, y es lo que hace que las jump squats siguientes duelan como al final de un asalto.",
+    why:"Simula la fatiga neurológica del último round: piernas cargadas, respiración descontrolada y técnica que se degrada. Entrenar ahí es lo que hace que tu técnica no se caiga cuando estás roto.",
+    v:"qLBImHhCXSw", vt:"Well+Good · El burpee bien hecho",
+    v2:"81Qt5sbZJ90", vt2:"Ron Williams · Jump Squats para potencia explosiva"}
+  ]}
+ ]
+},
+
+{
+ id:"domingo", dia:"Domingo", tit:"Recuperación fisiológica profunda",
+ rest:`<strong>Descanso pasivo absoluto de entrenamiento de fuerza.</strong> La supercompensación no ocurre entrenando: ocurre hoy. Las fibras neuromusculares se reparan y el sistema nervioso, que llevas seis días machacando con acrobacias y trabajo de armas, se resetea.
+ <p style="margin-top:14px"><strong>Lo único que puedes hacer:</strong></p>
+ <ul>
+  <li><strong>Caminata ligera de 20–40 min.</strong> Sin cuestas, sin ritmo. Circulación, no entrenamiento.</li>
+  <li><strong>Liberación miofascial con rodillo de espuma, 10–15 min.</strong> Por orden: planta del pie (pelota de tenis, 1 min por pie) → gemelo y sóleo → cuádriceps y cintilla iliotibial (2 min por pierna, esta duele) → glúteo → dorsal ancho → pectoral contra una pelota en la pared.</li>
+  <li><strong>En cada zona:</strong> rueda lento, y cuando encuentres un punto sensible, párate ahí y aguanta 30 s respirando hondo hasta que ceda. Rodar rápido de arriba abajo no hace nada.</li>
+  <li><strong>Prioriza rodillas, tobillos y hombros</strong>, que son las tres articulaciones que más castigo acumulan en este programa entre aterrizajes de tricking, impactos de saco y trabajo de empuje.</li>
+ </ul>
+ <p style="margin-top:14px">Si el domingo tienes ganas de entrenar, es señal de que la semana ha estado bien dosificada. Aguántate igualmente.</p>`
+}
+];
+
+/* ============================ COMBOS ============================ */
+const COMBOS = [
+{
+ d:"1 · Boxeo clásico", sub:"Combinaciones de ataque, esquiva y cambio de nivel", items:[
+ {n:"El fundamento clásico", ctx:"Saco / Sombra", chain:"1 (Jab) → 2 (Cross) → 3 (Lead Hook al mentón) → Pivot lateral 45°",
+  steps:[
+   "<b>Jab (1):</b> extensión recta del brazo adelantado. El hombro sube y cubre el mentón durante todo el recorrido.",
+   "<b>Cross (2):</b> pivote del pie trasero y giro explosivo de cadera. La potencia sale del suelo, no del hombro.",
+   "<b>Lead Hook (3):</b> codo bloqueado a 90° en plano horizontal. Giras en bloque: pie, cadera, hombro y puño llegan a la vez.",
+   "<b>Pivot 45°:</b> giras sobre el metatarso del pie líder, saliendo del centro y quedando en ángulo respecto a donde estaba el rival."
+  ],
+  why:"El 1-2 fuerza la guardia rival hacia el frente; el gancho entra por el flanco ciego que acabas de abrir. El pivote final evita que te quedes plantado justo delante de su respuesta.",
+  proto:"4 rondas × 3 min. 8–10 combinaciones por minuto.",
+  v:"rc6C5boxcwk", vt:"Tony Jeffries · Gancho con pivote en el saco"},
+
+ {n:"Cambio de nivel y castigo hepático", ctx:"Saco pesado", chain:"1 (Jab alto) → 2 (Cross alto) → 3B (Gancho al hígado) → 3H (Hook al mentón)",
+  steps:[
+   "<b>1-2 arriba:</b> fija la mirada y los guantes del rival en la cabeza. Estos dos golpes son la mentira.",
+   "<b>3B · Gancho al hígado:</b> <b>flexionas las rodillas</b> para bajar el nivel (no te dobles por la cintura) y clavas a 45° hacia arriba bajo las costillas flotantes, lado derecho del rival.",
+   "<b>3H · Hook a la cabeza:</b> subes con el <b>mismo brazo</b>, sin recogerlo, al mentón que se ha quedado abierto.",
+   "Los dos ganchos son un solo movimiento continuo: abajo-arriba, como un pistón."
+  ],
+  why:"El golpe abajo obliga al oponente a bajar el codo para proteger el hígado, y eso abre la mandíbula al gancho superior en el mismo tiempo. Es la trampa clásica del cambio de nivel.",
+  proto:"3 rondas × 3 min. Alterna 30 s por lado.",
+  v:"8a1tBACqeF8", vt:"World Class Boxing · Cómo conectar el golpe al hígado en combinación de 3"},
+
+ {n:"Contragolpe con Slip", ctx:"Sombra / Saco", chain:"Slip exterior → 2 (Cross) → 3 (Lead Hook) → 2 (Cross final)",
+  steps:[
+   "<b>Slip exterior:</b> sacas la cabeza de la línea recta desplazándola <b>hacia fuera</b> del jab entrante, cargando el peso sobre la pierna derecha. Flexión de rodillas y torso, no de cuello.",
+   "Mientras su brazo está estirado y él no puede recuperar la guardia, <b>explotas con el 2 (cross)</b> por el hueco interior.",
+   "<b>3 (lead hook)</b> inmediato al lateral de la mandíbula.",
+   "<b>2 final</b> de remate mientras él todavía está reajustando."
+  ],
+  why:"Neutraliza el jab del oponente esquivando por fuera y castiga su ángulo ciego antes de que pueda recuperar la guardia. La ventana es de menos de un segundo: por eso se entrena hasta que sale sola.",
+  proto:"3 rondas × 3 min en sombra + 2 rondas en saco.",
+  v:"ABPIRqs_Qzk", vt:"Owen King · Esquiva el jab y contraataca con Cross-Hook-Cross"},
+
+ {n:"Esquiva en «U» y flanco ciego", ctx:"Sombra", chain:"1 (Jab) → 2 (Cross) → Roll bajo en «U» a la izquierda → 3 (Hook) → 2 (Cross)",
+  steps:[
+   "<b>1-2 de entrada:</b> atacas y automáticamente esperas el contra-gancho.",
+   "<b>Roll en «U»:</b> flexionas las rodillas y pasas <b>por debajo</b> del gancho rival describiendo una U con la cabeza: bajas, cruzas y subes por el otro lado. La cabeza dibuja la letra U, no un movimiento lateral plano.",
+   "Emerges al <b>costado</b> del rival, no de frente.",
+   "<b>3 (lead hook) + 2 (cross)</b> desde ese ángulo nuevo, donde él ya no te tiene encuadrado."
+  ],
+  why:"Evade el contraataque horizontal sin retroceder ni un centímetro, reapareciendo en un ángulo letal y con el peso ya cargado para pegar con potencia.",
+  proto:"3 rondas × 3 min. Empieza sin golpear, solo el roll, hasta que la U salga limpia.",
+  v:"VPHjqqLKrEo", vt:"Shraims Academy · Cómo hacer roll bajo un gancho y contraatacar"}
+]},
+
+{
+ d:"2 · Muay Thai", sub:"Secuencias de impacto con las 8 extremidades", items:[
+ {n:"Secuencia holandesa", ctx:"Saco pesado", chain:"Jab → Cross → Lead Hook → Low Kick trasero con tibia",
+  steps:[
+   "<b>Jab + Cross:</b> fijan la guardia arriba. El rival levanta los codos.",
+   "<b>Lead Hook:</b> le obliga a cargar el peso sobre el muslo del lado que vas a atacar. Este es el golpe que prepara la patada, no un golpe de relleno.",
+   "<b>Low Kick trasero:</b> giro de 180° del pie de apoyo (la punta apunta hacia atrás), la cadera gira entera y el impacto es con la <b>tibia</b>, no con el empeine, sobre el muslo cargado.",
+   "El brazo del lado de la patada baja como contrapeso al girar."
+  ],
+  why:"El gancho izquierdo fuerza al oponente a apoyar todo su peso en la pierna adelantada, inmovilizándola justo antes del impacto de tibia. Una pierna cargada no puede levantarse a bloquear.",
+  proto:"4 rondas × 3 min. 6–8 secuencias por minuto, cambiando de lado.",
+  v:"Qk2XxqjZna8", vt:"Art of 8 · Jab-Cross-Hook-Low Kick (la «Dutch Special»)"},
+
+ {n:"Bloqueo de tibia y contracodo", ctx:"Sombra / Saco", chain:"Shin Check → Middle Kick trasero → Cross → Codo diagonal cortante (Sok Tee)",
+  steps:[
+   "<b>Shin Check:</b> levantas la rodilla y giras la espinilla hacia fuera a 45°, apuntando la tibia contra la patada entrante. El pie apunta hacia abajo, no relajado.",
+   "<b>Middle Kick trasero:</b> en cuanto el pie de bloqueo toca el suelo, sale la patada de la otra pierna al flanco/costillas. La transición es inmediata: aterrizar y patear son el mismo tiempo.",
+   "<b>Cross</b> para cerrar la distancia y entrar a corta.",
+   "<b>Codo diagonal (Sok Tee):</b> cortas de arriba abajo en diagonal a 45° con la <b>punta</b> del codo, apuntando a la ceja. Giras el hombro entero, no solo el brazo."
+  ],
+  why:"Absorbes el ataque con la guardia baja de piernas y encadenas una ofensiva continua que te lleva de larga distancia a corta sin pausa. El rival no tiene tiempo de recolocarse.",
+  proto:"3 rondas × 3 min por lado.",
+  v:"E9Fhr_3gGDk", vt:"Combat Athletics · Contraataques desde el bloqueo de tibia"},
+
+ {n:"Control con Teep y rodilla volada", ctx:"Saco", chain:"Teep frontal → Finta de teep con paso → Rodilla volada penetrante (Khao Loi)",
+  steps:[
+   "<b>Teep frontal:</b> subes la rodilla y empujas con el <b>metatarso</b> al abdomen, extendiendo la cadera. No es una patada, es un empujón: mide y condiciona la distancia. En el saco tiene que moverse hacia atrás.",
+   "<b>Finta:</b> repites el gesto inicial (subir la rodilla) pero sin extender. El rival ya ha aprendido a bajar la guardia para parar el teep.",
+   "<b>Rodilla volada (Khao Loi):</b> das un paso de impulso con la pierna de apoyo, saltas y clavas la rodilla en punta al pecho/mentón, tirando de los brazos hacia abajo como si le agarraras la nuca.",
+   "Aterrizas hacia delante, nunca hacia atrás."
+  ],
+  why:"El primer empuje hace retroceder al rival y le enseña a defender abajo. La finta provoca exactamente esa reacción, dejando la guardia superior abierta justo cuando llega el salto.",
+  proto:"3 rondas × 3 min. La rodilla volada exige SNC fresco: hazla en las primeras rondas.",
+  v:"u7fwOG3jykk", vt:"Imba Muay Boran · Khao Loi, la rodilla voladora paso a paso"}
+]},
+
+{
+ d:"3 · Kali Filipino", sub:"Eskrima / Arnis · patrones de bastón y desplazamiento", items:[
+ {n:"Entrada triangular 1-2-5", ctx:"1 bastón", chain:"V-Step → Ángulo 1 (clavícula der.) → Ángulo 2 (clavícula izq.) → Ángulo 5 (estocada)",
+  steps:[
+   "<b>V-Step:</b> paso lateral en diagonal saliendo de la línea de ataque. Primero sales, después golpeas. Nunca al revés.",
+   "<b>Ángulo 1:</b> tajo diagonal descendente de tu alto derecho hacia el bajo izquierdo, a cuello y clavícula.",
+   "<b>Ángulo 2:</b> tajo diagonal descendente de tu alto izquierdo hacia el bajo derecho. Los dos cortes dibujan una <b>X</b> continua, sin parada entre ellos.",
+   "<b>Ángulo 5:</b> estocada recta con la punta al plexo solar, avanzando con el pie del mismo lado.",
+   "La <b>mano viva</b> activa todo el rato: chequea, cubre o atrapa."
+  ],
+  why:"Sales del radio del arma enemiga con el juego de pies triangular y descargas una combinación de corte continuo con remate penetrante. La geometría hace el trabajo que la fuerza no puede hacer contra un filo.",
+  proto:"6 rondas × 3 min, alternando lado cada ronda.",
+  v:"dOt4nq3A_DI", vt:"Elite Academy · Ángulos 1–12 del sistema Lacoste"},
+
+ {n:"Drill Sinawali «Heaven 6»", ctx:"2 bastones", chain:"Golpe 1 (alto der.) → Golpe 2 (alto izq., bajo la axila) → Golpe 3 (alto der. abierto) → simetría izquierda",
+  steps:[
+   "<b>Fase 1 · Golpe inicial:</b> corte diagonal alto con la derecha. La mano izquierda se mantiene en guardia, no cuelga.",
+   "<b>Fase 2 · Cruce y recogida:</b> corte alto con la izquierda mientras el bastón derecho se <b>guarda bajo la axila</b> izquierda. Ese «tuck» es el detalle que casi todo el mundo se salta y es lo que hace que el patrón sea continuo.",
+   "<b>Fase 3 · Despliegue:</b> el bastón derecho sale desde la axila cerrando el ciclo con un tercer corte alto.",
+   "Repites en simetría empezando por el lado izquierdo. Seis tiempos en total: de ahí el nombre.",
+   "Cuenta en voz alta 1-2-3-4-5-6 mientras lo haces."
+  ],
+  why:"Desarrolla la coordinación ambidiestra y crea una barrera impenetrable de impactos continuos de alta velocidad. Es el drill que más transferencia tiene a la mano vacía de todo el sistema.",
+  proto:"15 min continuos. Sube velocidad hasta fallar, baja un punto y mantén ahí.",
+  v:"YHXUEDY4LPs", vt:"Apolo Ladra · El drill Heaven Six explicado paso a paso"}
+]},
+
+{
+ d:"4 · Panantukan", sub:"Boxeo sucio filipino · destrucciones e infighting", items:[
+ {n:"Gunting al bíceps + martillo descendente", ctx:"Saco / Sombra", chain:"Parry exterior → Gunting de codo/nudillo al bíceps → Overhand Hammerfist → Low Kick",
+  steps:[
+   "<b>Parry exterior:</b> desvías su muñeca con la palma, hacia fuera y hacia abajo.",
+   "<b>Gunting (tijera):</b> <b>en el mismo tiempo</b>, impactas con el codo o el nudillo en el bíceps / nervio radial de ese mismo brazo. Las dos manos trabajan a la vez: una desvía, la otra destruye.",
+   "<b>Puño de martillo (Hammerfist):</b> descargas la <b>base acolchada</b> del puño (el canto exterior, no los nudillos) contra la mandíbula, en trayectoria descendente.",
+   "<b>Low Kick</b> de salida mientras pivotas fuera del centro."
+  ],
+  why:"Inhabilita la extremidad con la que el oponente ataca mediante traumatismo nervioso: ese brazo deja de responder durante segundos. Y su reacción de dolor (retirar el brazo) es exactamente lo que abre la mandíbula al martillo.",
+  proto:"4 rondas × 3 min. R1-R3 lado derecho, R2-R4 lado izquierdo.",
+  v:"LpqQdTdcrGs", vt:"Manonuda · Destrucción de codo + entrada de martillo"},
+
+ {n:"Dumog Flow", ctx:"Saco", chain:"Jab → Dumog (tracción y giro de cabeza/hombro) → Codo ascendente → Rodilla",
+  steps:[
+   "<b>Jab</b> de entrada para cubrir la distancia.",
+   "<b>Tracción Dumog:</b> agarras la nuca o el hombro (en el saco: agarras el saco por arriba) y <b>giras su hombro</b> rompiendo su línea de equilibrio. No tiras hacia ti: tiras en diagonal para hacerle rotar.",
+   "Al girar, expone la espalda o el mentón. Ese hueco es la apertura.",
+   "<b>Codo ascendente</b> directo a esa apertura, subiendo desde abajo.",
+   "<b>Rodillazo</b> mientras mantienes el control del agarre."
+  ],
+  why:"Rompes la línea de equilibrio del adversario forzándolo a girar, y atacas su espalda o mentón expuesto. Es el puente entre el golpeo y el clinch: no golpeas y agarras, agarras <b>para</b> golpear.",
+  proto:"3 rondas × 3 min. Necesitas un saco pesado que puedas mover.",
+  v:"QbIHWidJArY", vt:"Sakan Lam · Dumog · Outside Arm Drag"}
+]},
+
+{
+ d:"5 · Capoeira", sub:"Secuencias de fluidez, esquivas y patadas giratorias", items:[
+ {n:"La Catapulta", ctx:"Espacio abierto", chain:"Ginga → Esquiva Baixa (palma en el suelo) → Meia Lua de Compasso (talón) → Ginga",
+  steps:[
+   "<b>Ginga:</b> el paso base continuo. Nunca partes de parado.",
+   "<b>Esquiva Baixa:</b> bajas el centro de gravedad flexionando profundamente una pierna, la otra extendida al lado, y apoyas la <b>palma</b> de la mano en el suelo. Tu cabeza pasa por debajo de la línea de un golpe alto.",
+   "<b>Meia Lua de Compasso:</b> desde esa carga, apoyas las <b>dos manos</b> en el suelo, giras la cadera y lanzas el <b>talón</b> en un arco de 180° rasante o alto. La mirada busca el objetivo entre tus propios brazos: si dejas de mirar, pierdes la referencia y la patada se va.",
+   "El talón es el punto de impacto, no la planta ni el empeine.",
+   "Vuelves a ginga en el mismo movimiento, sin parar."
+  ],
+  why:"Pasas por debajo de un golpe alto y transformas la energía de esa caída en una patada semicircular de máxima inercia. Es de las pocas técnicas donde defender y cargar el ataque son el mismo gesto.",
+  proto:"20 min de práctica fluida. 6–8 repeticiones por lado y descanso.",
+  v:"3ahSJOp8VB8", vt:"Move4Freedom · Meia Lua de Compasso paso a paso (español)"},
+
+ {n:"Encadenamiento giratorio", ctx:"Espacio abierto", chain:"Paso cruzado → Armada (giro 360° con borde externo) → Base paralela → Queixada contraria",
+  steps:[
+   "<b>Paso cruzado</b> de preparación, cargando la rotación.",
+   "<b>Armada:</b> giro completo de 360° con el <b>torso erguido</b> (a diferencia de la meia lua, aquí no bajas), pateando con el canto externo del pie en trayectoria circular de fuera hacia dentro.",
+   "Aterrizas en <b>base paralela</b>, con los dos pies alineados y el peso repartido: esa es la posición que permite invertir el sentido del giro.",
+   "<b>Queixada:</b> cruzas la pierna por detrás y lanzas la patada contraria, en semicírculo de dentro hacia fuera.",
+   "Las dos patadas van en <b>sentidos opuestos</b>. Ahí está toda la gracia."
+  ],
+  why:"Encadena dos trayectorias circulares opuestas sin perder velocidad. La defensa que se prepara para la primera queda mal orientada para la segunda: desorientas en vez de pegar más fuerte.",
+  proto:"20 min de práctica fluida, alternando el lado de arranque.",
+  v:"s4AJBWfcAhc", vt:"Mestre Koioty · Armada (subtítulos en inglés)"}
+]},
+
+{
+ d:"6 · Brazilian Jiu-Jitsu", sub:"Drills de suelo y recuperación de guardia en solitario", items:[
+ {n:"Fuga de montada y recomposición", ctx:"Suelo", chain:"Puente Upa (diagonal sobre el hombro) → Shrimping (fuga de pelvis) → Entrada de rodilla",
+  steps:[
+   "<b>Puente Upa:</b> plantas los dos pies, atrapas un brazo del rival y <b>elevas la cadera en diagonal</b> por encima de ese hombro. No un puente recto: diagonal, hacia el lado del brazo atrapado.",
+   "Ese puente crea un hueco de pocos centímetros. Es todo lo que necesitas.",
+   "<b>Shrimping:</b> giras de costado y empujas con los pies para <b>sacar la pelvis hacia atrás</b>, alejando la cadera de la suya. El movimiento es de la cadera, no de los hombros.",
+   "<b>Entrada de rodilla:</b> introduces la espinilla en el espacio creado, entre tu cuerpo y el suyo.",
+   "Cierras la guardia. Has pasado de estar debajo a tener las piernas como escudo.",
+   "<b>En solitario:</b> 3 series de 10 puentes por lado + 3 largos de shrimping por el suelo (unos 8 m)."
+  ],
+  why:"Crea el espacio milimétrico necesario bajo una montada pesada para recuperar las piernas como escudo defensivo. Es la técnica que evita que te machaquen desde arriba.",
+  proto:"10–15 min de drill en solitario.",
+  v:"SYel-mVSMAI", vt:"Brandon Mccaghren · Las 3 primeras fugas de montada"},
+
+ {n:"Defensa de derribo a levantada técnica", ctx:"Suelo / De pie", chain:"Sprawl pesado (pelvis a la lona) → Transición a sentada → Technical Stand-Up con guardia",
+  steps:[
+   "<b>Sprawl:</b> ante el intento de derribo, lanzas las <b>dos piernas atrás</b> de golpe y proyectas todo el peso de la cadera hacia el suelo, sobre sus hombros. Pelvis pesada, pecho hacia abajo.",
+   "Giras las caderas y pasas a <b>sentado</b>, sin darle la espalda.",
+   "<b>Technical Stand-Up:</b> base de trípode — una mano y el pie contrario en el suelo, la otra mano <b>cubriendo el mentón</b>.",
+   "Pasas la pierna libre por detrás y te levantas empujando desde ese trípode, sin bajar nunca la mano que cubre.",
+   "Acabas de pie, en guardia, y a distancia.",
+   "<b>En solitario:</b> 4 series de 8 repeticiones sprawl → sentada → levantada, encadenadas."
+  ],
+  why:"Detiene el intento de derribo y te permite incorporarte con seguridad manteniendo la distancia defensiva, sin exponer la espalda ni el mentón en el proceso. En la calle o en MMA, saber levantarte vale más que casi cualquier sumisión.",
+  proto:"10 min. Puedes integrarlo como calentamiento del sábado.",
+  v:"sST7YLq2B40", vt:"Gym 01 · Sprawl, sit out y levantada técnica desglosados"}
+]}
+];
+
+/* ============================ RENDER ============================ */
+const esc = s => s;
+function video(id,cap){
+  if(!id) return "";
+  return `<div class="vid" data-id="${id}">
+    <div class="vthumb" role="button" tabindex="0" aria-label="Reproducir vídeo">
+      <img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="">
+      <div class="vplay"><i></i></div>
+      <div class="vcap">▶ ${cap||"Vídeo de referencia"}</div>
+    </div></div>
+    <a class="ytlink" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Abrir en YouTube ↗</a>`;
+}
+function exCard(e,i){
+  return `<article class="ex">
+    <div class="ex-top">
+      <div class="ex-i">${i}</div>
+      <div><div class="ex-n">${e.n}${e.a?`<span class="ex-alias">${e.a}</span>`:""}</div></div>
+    </div>
+    <div class="proto">${e.p.map((x,k)=>`<span class="${k>0?'b':''}">${x}</span>`).join("")}</div>
+    <div class="sec"><h4>Cómo se hace</h4><ol class="steps">${e.steps.map(s=>`<li>${s}</li>`).join("")}</ol></div>
+    ${e.key?`<div class="key"><b>Clave / error típico</b>${e.key}</div>`:""}
+    ${e.why?`<div class="why"><b>Para qué sirve</b>${e.why}</div>`:""}
+    ${video(e.v,e.vt)}${video(e.v2,e.vt2)}
+  </article>`;
+}
+document.getElementById("semana").innerHTML = SEMANA.map(d=>`
+  <section class="day" id="${d.id}">
+    <div class="dayhead"><div class="dn">${d.dia}</div><div class="dt">${d.tit}</div></div>
+    ${d.rest?`<div class="dayrest">${d.rest}</div>`:""}
+    ${(d.bloques||[]).map(b=>`
+      <div class="block">
+        <div class="blockhead">${b.h}</div>
+        ${b.n?`<div class="blocknote">${b.n}</div>`:""}
+        ${b.ejs.map((e,i)=>exCard(e,i+1)).join("")}
+      </div>`).join("")}
+  </section>`).join("");
+
+document.getElementById("combos").innerHTML = COMBOS.map(g=>`
+  <div class="disc">
+    <div class="dischead"><h3>${g.d}</h3><em>${g.sub}</em></div>
+    ${g.items.map(c=>`<article class="combo">
+      <span class="ctx">${c.ctx}</span>
+      <h4 class="cn">${c.n}</h4>
+      <span class="chain">${c.chain}</span>
+      <div class="sec"><h4>Desglose</h4><ol class="steps">${c.steps.map(s=>`<li>${s}</li>`).join("")}</ol></div>
+      <div class="why"><b>Propósito táctico</b>${c.why}</div>
+      <div class="key"><b>Protocolo</b>${c.proto}</div>
+      ${video(c.v,c.vt)}
+    </article>`).join("")}
+  </div>`).join("");
+
+/* click → iframe */
+document.addEventListener("click",e=>{
+  const t=e.target.closest(".vthumb"); if(!t) return;
+  const w=t.parentElement, id=w.dataset.id;
+  w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+});
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Enter") return;
+  const t=e.target.closest(".vthumb"); if(t) t.click();
+});
+
+/* nav activa + botón arriba */
+const up=document.getElementById("up");
+addEventListener("scroll",()=>{ up.classList.toggle("on",scrollY>900); },{passive:true});
+up.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+</script>
+</body>
+</html>

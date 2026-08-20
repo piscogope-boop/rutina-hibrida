@@ -1,0 +1,15 @@
+{
+  "name": "Manual Híbrido V5 — Fuerza, Tricking y Combate",
+  "short_name": "Rutina",
+  "description": "Rutina híbrida de calistenia, tricking y artes marciales con vídeo por ejercicio.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0f13",
+  "theme_color": "#0d0f13",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
